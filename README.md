@@ -2,130 +2,57 @@
 
 # 📄 Minimalist & ATS-Friendly Typst CV Template
 
-**A clean, LaTeX-inspired, single-page resume template designed for modern tech professionals.**  
-*Available in English & French with optional top-left profile photo and automatic CI/CD compilation.*
+**A clean, LaTeX-inspired, single-page resume template designed for modern tech professionals.**
 
-[![Typst](https://img.shields.io/badge/Typst-0.11%2B-239dad?style=for-the-badge&logo=typst&logoColor=white)](https://typst.app/)
-[![License](https://img.shields.io/badge/License-MIT%20%2F%20Apache--2.0-blue?style=for-the-badge)](#-license)
-[![CI Status](https://img.shields.io/badge/CI-Automated%20Build-success?style=for-the-badge&logo=githubactions&logoColor=white)](#-automated-cicd-with-github-actions)
-[![Format](https://img.shields.io/badge/Format-1%20Page%20A4-orange?style=for-the-badge)](#)
-[![ATS](https://img.shields.io/badge/ATS-Optimized-brightgreen?style=for-the-badge)](#-ats--machine-readability)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge)](CONTRIBUTING.md)
+[![CI](https://github.com/jonathan-is-working/cv-template/actions/workflows/ci.yml/badge.svg)](https://github.com/jonathan-is-working/cv-template/actions/workflows/ci.yml)
+[![Typst 0.11+](https://img.shields.io/badge/Typst-0.11%2B-239dad)](#install)
+[![License: MIT or Apache-2.0](https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-blue)](#license)
 
-<p align="center">
-  <a href="#-previews">Previews</a> •
-  <a href="#-project-structure">Project Structure</a> •
-  <a href="#-why-typst">Why Typst</a> •
-  <a href="#-quick-start">Quick Start</a> •
-  <a href="#%EF%B8%8F-customization">Customization</a> •
-  <a href="#-makefile-commands">Makefile</a> •
-  <a href="#-automated-cicd-with-github-actions">CI/CD</a> •
-  <a href="#-llm--ai-tailoring-prompt">LLM Prompt</a>
-</p>
+A Typst template for a one-page CV, in English and French, with an optional photo.
+The sample text is writing advice, so each line tells you what to put there.
+
+<img src="assets/preview-en.png" alt="English CV template with photo, education, experience, projects and skills on one page" width="600">
 
 </div>
 
----
+## Features
 
-## 🖼️ Previews
+- **One page, or the build tells you.** `make check` and CI fail as soon as a CV spills onto a second page.
+- **Made to be parsed.** Single-column sections and real text, and `make check` confirms that it can be extracted from both PDFs.
+- **Photo or classic header.** Put your picture top left, or set `photo: none` for a centered LaTeX-style header.
+- **Tag it, ship it.** Push a `v*` tag and GitHub Actions publishes a release with both PDFs attached.
 
-Each template includes **guided instructions** (action verbs, metrics, structure) instead of fake dummy text, showing you exactly how to craft each bullet point.
+## Install
 
-| English Version (`output/cv-en.pdf`) | French Version (`output/cv-fr.pdf`) |
-| :---: | :---: |
-| ![English Version](assets/preview-en.png) | ![French Version](assets/preview-fr.png) |
-
----
-
-## 📁 Project Structure
-
-```text
-.
-├── assets/
-│   ├── preview-en.png
-│   └── preview-fr.png
-├── output/
-│   ├── README.md
-│   ├── cv-en.pdf
-│   └── cv-fr.pdf
-├── src/
-│   ├── assets/
-│   │   └── avatar.svg
-│   ├── cv-en.typ
-│   ├── cv-fr.typ
-│   └── template.typ
-├── .gitignore
-├── CONTRIBUTING.md
-├── LICENSE-APACHE
-├── LICENSE-MIT
-├── Makefile
-└── README.md
-```
-
----
-
-## 💡 Why Typst?
-
-- **Instant Compilation**: Compiles in less than 30 milliseconds (over 100x faster than `pdflatex`).
-- **Zero Heavy Dependencies**: No 5 GB TeX Live distribution required. Typst is a single lightweight binary (~25 MB).
-- **Privacy by Default**: Generated PDFs are written to the gitignored `output/` directory so your personal details are never committed by mistake.
-- **ATS Compliant**: Clean single-column layout, standard Unicode character encoding, and verified reading order for automated applicant tracking systems.
-- **Strict 1-Page Format**: Balanced margins, leading, and spacing to guarantee a complete professional summary on a single A4 page.
-- **Git Native**: Track your resume revisions with clean, human-readable diffs.
-- **Flexible Photo Header**: Easily enable a top-left avatar, or disable it for a traditional centered LaTeX header.
-
----
-
-## 🚀 Quick Start
-
-### 1. Install Typst
+Get Typst 0.11 or later, with the line for your system:
 
 ```sh
-# macOS / Linux (Homebrew)
-brew install typst
-
-# Arch Linux
-pacman -S typst
-
-# Windows (Winget)
-winget install --id Typst.Typst
-
-# Rust (Cargo)
-cargo install --locked typst-cli
+brew install typst                       # macOS or Linux (Homebrew)
+pacman -S typst                          # Arch Linux
+winget install --id Typst.Typst          # Windows
+cargo install --locked typst-cli         # Rust
 ```
 
-### 2. Compile Your Resume
+Then clone and build:
 
 ```sh
-# Using Make:
-make en       # Compiles output/cv-en.pdf
-make fr       # Compiles output/cv-fr.pdf
-make          # Compiles both
+git clone https://github.com/jonathan-is-working/cv-template.git
+cd cv-template
+make
+```
 
-# Or using Typst CLI directly:
+Your PDFs are `output/cv-en.pdf` and `output/cv-fr.pdf`. Without Make:
+
+```sh
 typst compile src/cv-en.typ output/cv-en.pdf
 typst compile src/cv-fr.typ output/cv-fr.pdf
 ```
 
-Your compiled PDF is immediately saved in the `output/` directory.
+## Make it yours
 
-### 3. Live Auto-Reload
+Edit [`src/cv-en.typ`](src/cv-en.typ) or [`src/cv-fr.typ`](src/cv-fr.typ). `output/` is gitignored, but these two source files are tracked: do not push your personal details to a public repository by accident.
 
-Watch files and automatically recompile whenever you save:
-
-```sh
-make watch-en
-# or
-typst watch src/cv-en.typ output/cv-en.pdf
-```
-
----
-
-## 🛠️ Customization
-
-Open `src/cv-en.typ` (or `src/cv-fr.typ`). Each file is self-contained and divided into two clear parts:
-
-### Part 1: Contact Details & Photo
+### Contact details and photo
 
 ```typst
 #let info = (
@@ -137,15 +64,13 @@ Open `src/cv-en.typ` (or `src/cv-fr.typ`). Each file is self-contained and divid
   linkedin: "linkedin.com/in/alex-dupont",
   github: "github.com/alexdupont",
   website: "alexdupont.dev",
-  photo: "assets/avatar.svg", // Path to your photo ("assets/profile.jpg"), or 'none' to disable
+  photo: "assets/avatar.svg", // path inside src/, or none
 )
 ```
 
-- **Top-left Photo**: Set `photo: "assets/profile.jpg"`. Your photo appears in the top-left corner with your details aligned to its right.
-- **No Photo (Classic Centered ATS)**: Set `photo: none`. The header automatically shifts to a centered single-column layout.
-- **Photo Shape**: Configurable in `src/template.typ` (`50%` for circle, `4pt` for rounded rectangle, `0pt` for square).
+To use your own picture, put it in `src/assets/` and set `photo: "assets/profile.jpg"`. Add `photo-radius` to `info` to change its shape: `50%` for a circle (default), `4pt` for rounded corners, `0pt` for a square.
 
-### Part 2: Sections & Entries
+### Sections and entries
 
 ```typst
 #section("WORK EXPERIENCE")
@@ -158,57 +83,34 @@ Open `src/cv-en.typ` (or `src/cv-fr.typ`). Each file is self-contained and divid
 - Outlined a secondary responsibility: highlighted team collaboration and *quantifiable results* (e.g., reduced p99 latency by 35%).
 ```
 
----
+## Commands
 
-## ⌨️ Makefile Commands
-
-| Command | Description |
+| Command | What it does |
 | :--- | :--- |
-| `make en` | Compile English resume to `output/cv-en.pdf` |
-| `make fr` | Compile French resume to `output/cv-fr.pdf` |
-| `make` / `make all` | Compile both English and French versions |
-| `make watch-en` | Live auto-reload on save (English) |
-| `make watch-fr` | Live auto-reload on save (French) |
-| `make check` | Verify strict 1-page budget and test text extraction |
-| `make previews` | Regenerate preview PNG images in `assets/` |
-| `make clean` | Remove compiled PDFs from `output/` |
+| `make en`, `make fr` | Build one CV |
+| `make` or `make all` | Build both |
+| `make watch-en`, `make watch-fr` | Rebuild on every save |
+| `make check` | Check the one-page limit and text extraction |
+| `make previews` | Regenerate the pictures in `assets/` |
+| `make clean` | Remove the PDFs from `output/` |
 
----
-
-## 🤖 Automated CI/CD with GitHub Actions
-
-This repository includes a turnkey GitHub Actions workflow (`.github/workflows/ci.yml`):
-
-1. **Automatic Build & Test**: On every `git push` or pull request, GitHub Actions compiles both resumes using the official Typst toolchain.
-2. **Strict 1-Page Check**: The CI workflow fails if any resume exceeds a single page.
-3. **Artifact Upload**: Download the compiled `cv-en.pdf` and `cv-fr.pdf` directly from the GitHub Actions run.
-4. **Automated Releases**: Push a git tag (e.g. `git tag v1.0.0 && git push --tags`) and GitHub will automatically create a Release with the PDFs attached.
-
----
-
-## 🔍 ATS & Machine Readability
-
-Test how ATS parsers extract text from your generated PDF:
+`make check` and `make previews` need `poppler-utils`. To see what a parser reads from your CV:
 
 ```sh
-# 1. Verify strict 1-page count
-pdfinfo output/cv-en.pdf | grep Pages
-
-# 2. Extract plain text in natural reading order
 pdftotext -layout output/cv-en.pdf -
-
-# 3. Check embedded vector fonts
 pdffonts output/cv-en.pdf
 ```
 
----
+## The French version
 
-## 🧠 LLM / AI Tailoring Prompt
+<img src="assets/preview-fr.png" alt="French CV template with the same one-page layout" width="420">
 
-To tailor this resume for a specific job description using Claude, ChatGPT, or Gemini, copy and paste this prompt:
+## Tailor it to a job offer
+
+To adapt your CV with Claude, ChatGPT or Gemini, copy this prompt:
 
 <details>
-<summary><b>Click to expand the AI prompt</b></summary>
+<summary><b>Show the prompt</b></summary>
 
 ```markdown
 I have a single-page CV in Typst. Here is my current `src/cv-en.typ` (or `src/cv-fr.typ`):
@@ -226,18 +128,10 @@ Please adapt the bullet points in my CV to match this job offer by:
 
 </details>
 
----
+## Contributing
 
-## 🤝 Contributing
+Contributions and feedback are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
 
-Contributions and feedback are welcome. Please check our [Contributing Guidelines](CONTRIBUTING.md) to get started.
+## License
 
----
-
-## 📜 License
-
-Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
-
-<div align="center">
-  <sub>Built with Typst. If you find this template useful, please consider starring the repository.</sub>
-</div>
+[MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
